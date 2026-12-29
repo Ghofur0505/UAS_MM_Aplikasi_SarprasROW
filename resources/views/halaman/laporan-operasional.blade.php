@@ -440,5 +440,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+@endverbatim
+<form id="form-keluar" method="POST" action="/logout" hidden><?php echo csrf_field(); ?></form>
+@verbatim
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href="/login"]');
+  if (a && /keluar|logout/i.test(a.textContent)) {
+    e.preventDefault();
+    document.getElementById('form-keluar').submit();
+  }
+});
+</script>
 </body></html>
 @endverbatim

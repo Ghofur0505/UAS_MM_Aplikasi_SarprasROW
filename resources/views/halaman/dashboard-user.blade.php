@@ -177,10 +177,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- Identitas Pengguna Sidebar -->
       <div class="pt-gutter-md border-t border-on-navy/20 flex items-center gap-gutter-sm">
         <div class="w-10 h-10 rounded-full bg-light-blue text-on-light-blue flex items-center justify-center shrink-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">RP</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">@endverbatim<?php echo e(strtoupper(substr(auth()->user()->name, 0, 2))); ?>@verbatim</span>
         </div>
         <div class="sidebar-label flex flex-col min-w-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">Rizky Pratama</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-blue">Mahasiswa · NIM 1412220048</span>
         </div>
       </div>
@@ -237,9 +237,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <div data-component-id="dropdown-menu-standard" data-component-type="dropdown-menu" data-component-variant="standard" class="relative">
             <button type="button" onclick="togglePopover(&#39;account-menu&#39;)" aria-haspopup="true" aria-expanded="false" aria-controls="account-menu" class="inline-flex items-center gap-gutter-xs rounded px-gutter-xs py-gutter-xs hover:bg-surface-container">
               <div class="w-8 h-8 rounded-full bg-light-blue text-on-light-blue flex items-center justify-center shrink-0">
-                <span data-design-text-token="label-md" class="font-label text-label-md">RP</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">@endverbatim<?php echo e(strtoupper(substr(auth()->user()->name, 0, 2))); ?>@verbatim</span>
               </div>
-              <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-on-surface">Rizky Pratama</span>
+              <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-on-surface">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</span>
               <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">expand_more</span>
             </button>
             <ul role="menu" id="account-menu" hidden class="absolute right-0 mt-gutter-xs w-48 bg-surface border border-outline-variant rounded-md shadow-lg py-gutter-xs z-30">
@@ -272,10 +272,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
             <div class="flex flex-col gap-gutter-xs">
               <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy">
-                Selamat datang, Rizky Pratama
+                Selamat datang, @endverbatim<?php echo e(auth()->user()->name); ?>@verbatim
               </h1>
               <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
-                Mahasiswa Teknik Informatika · BEM Fakultas Teknik · Data contoh prototype (bukan inventaris resmi UNIROW).
+                @endverbatim<?php echo e(ucfirst(auth()->user()->jenis_pengguna)); ?>@verbatim
               </p>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-sm">
@@ -651,5 +651,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+@endverbatim
+<form id="form-keluar" method="POST" action="/logout" hidden><?php echo csrf_field(); ?></form>
+@verbatim
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href="/login"]');
+  if (a && /keluar|logout/i.test(a.textContent)) {
+    e.preventDefault();
+    document.getElementById('form-keluar').submit();
+  }
+});
+</script>
 </body></html>
 @endverbatim

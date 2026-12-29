@@ -194,7 +194,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
           <div class="flex flex-col">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nama Pemohon</span>
-            <span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">Andi Pratama (202201001)</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim (202201001)</span>
           </div>
           <div class="flex flex-col">
             <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jenis Layanan</span>

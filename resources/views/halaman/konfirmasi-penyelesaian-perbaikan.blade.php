@@ -190,10 +190,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="pt-gutter-md border-t border-on-navy/20 flex items-center gap-gutter-sm mt-gutter-md">
         <div class="w-10 h-10 rounded-full bg-light-blue text-on-light-blue flex items-center justify-center shrink-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">HW</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">@endverbatim<?php echo e(strtoupper(substr(auth()->user()->name, 0, 2))); ?>@verbatim</span>
         </div>
         <div class="sidebar-label flex flex-col min-w-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">Drs. Hendra Wijaya</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-blue">Admin Sarpras</span>
         </div>
       </div>
@@ -388,5 +388,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+@endverbatim
+<form id="form-keluar" method="POST" action="/logout" hidden><?php echo csrf_field(); ?></form>
+@verbatim
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href="/login"]');
+  if (a && /keluar|logout/i.test(a.textContent)) {
+    e.preventDefault();
+    document.getElementById('form-keluar').submit();
+  }
+});
+</script>
 </body></html>
 @endverbatim

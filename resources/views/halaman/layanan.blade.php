@@ -166,7 +166,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_1.png" alt="Ruang Kelas A101 UNIROW" class="w-full h-44 object-cover">
+              <img src="/img/halaman/layanan/image_1.png" alt="Ruang Kelas A101 UNIROW" class="w-full h-44 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Ruang Kelas</h3>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ruang perkuliahan dan diskusi akademik dilengkapi proyektor serta pendingin ruangan.</p>
@@ -182,7 +182,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_2.png" alt="Aula dan Auditorium UNIROW" class="w-full h-44 object-cover">
+              <img src="/img/halaman/layanan/image_2.png" alt="Aula dan Auditorium UNIROW" class="w-full h-44 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Aula &amp; Auditorium</h3>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ruang serbaguna untuk seminar nasional, wisuda, dan kegiatan organisasi mahasiswa.</p>
@@ -198,7 +198,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_3.png" alt="Laboratorium Komputer UNIROW" class="w-full h-44 object-cover">
+              <img src="/img/halaman/layanan/image_3.png" alt="Laboratorium Komputer UNIROW" class="w-full h-44 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Laboratorium</h3>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Fasilitas praktikum komputer dan riset terpadu untuk kegiatan perkuliahan.</p>
@@ -214,7 +214,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_4.png" alt="Ruang Rapat Senat UNIROW" class="w-full h-44 object-cover">
+              <img src="/img/halaman/layanan/image_4.png" alt="Ruang Rapat Senat UNIROW" class="w-full h-44 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Ruang Rapat</h3>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Ruang pertemuan pimpinan, rapat koordinasi fakultas, dan audiensi UKM.</p>
@@ -230,7 +230,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_5.png" alt="Lapangan dan Area Terbuka UNIROW" class="w-full h-44 object-cover">
+              <img src="/img/halaman/layanan/image_5.png" alt="Lapangan dan Area Terbuka UNIROW" class="w-full h-44 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Lapangan &amp; Area Terbuka</h3>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Area kegiatan olahraga, bazar mahasiswa, dan acara luar ruang UKM UNIROW.</p>
@@ -265,7 +265,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_6.png" alt="Mikrofon dan Speaker" class="w-full h-36 object-cover">
+              <img src="/img/halaman/layanan/image_6.png" alt="Mikrofon dan Speaker" class="w-full h-36 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Audio &amp; Tata Suara</span>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Mikrofon &amp; Speaker</h3>
@@ -278,7 +278,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_7.png" alt="Kamera dan Peralatan Dokumentasi" class="w-full h-36 object-cover">
+              <img src="/img/halaman/layanan/image_7.png" alt="Kamera dan Peralatan Dokumentasi" class="w-full h-36 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Dokumentasi Kegiatan</span>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Kamera &amp; Tripod</h3>
@@ -291,7 +291,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <article class="bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
             <div>
-              <img src="images/image_5.png" alt="Kursi Lipat, Meja, Karpet dan Tenda" class="w-full h-36 object-cover">
+              <img src="/img/halaman/layanan/image_5.png" alt="Kursi Lipat, Meja, Karpet dan Tenda" class="w-full h-36 object-cover">
               <div class="p-gutter-md flex flex-col gap-1">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Perlengkapan Acara</span>
                 <h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">Kursi, Meja, Karpet &amp; Tenda</h3>

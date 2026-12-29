@@ -181,14 +181,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
             <div class="sm:col-span-2 rounded-md overflow-hidden border border-outline-variant shadow-sm bg-surface">
-              <img src="images/image_1.png" alt="Auditorium dan fasilitas utama Universitas PGRI Ronggolawe Tuban" class="w-full h-56 object-cover">
+              <img src="/img/halaman/landing-page-utama/image_1.png" alt="Auditorium dan fasilitas utama Universitas PGRI Ronggolawe Tuban" class="w-full h-56 object-cover">
               <div class="p-gutter-sm flex items-center justify-between">
                 <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Auditorium &amp; Aula UNIROW</span>
                 <span data-design-text-token="label-sm" class="px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Siap Direservasi</span>
               </div>
             </div>
             <div class="rounded-md overflow-hidden border border-outline-variant shadow-sm bg-surface">
-              <img src="images/image_2.png" alt="Ruang kelas perkuliahan kampus UNIROW" class="w-full h-32 object-cover">
+              <img src="/img/halaman/landing-page-utama/image_2.png" alt="Ruang kelas perkuliahan kampus UNIROW" class="w-full h-32 object-cover">
               <div class="p-gutter-sm">
                 <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Ruang Kelas &amp; Lab</span>
               </div>

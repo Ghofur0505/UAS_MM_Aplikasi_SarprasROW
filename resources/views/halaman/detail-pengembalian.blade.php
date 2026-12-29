@@ -263,7 +263,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nama Peminjam</dt>
-                  <dd data-design-text-token="label-lg" class="font-label text-label-lg text-navy">Andi Pratama</dd>
+                  <dd data-design-text-token="label-lg" class="font-label text-label-lg text-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</dd>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">NIM / NIP</dt>
@@ -422,7 +422,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <div class="flex flex-col gap-gutter-xs">
                 <span data-design-text-token="label-md" class="font-label text-label-md text-navy">Foto Kondisi Barang Saat Dikembalikan</span>
                 <div class="border border-outline-variant rounded-md overflow-hidden bg-surface-container">
-                  <img src="images/image_1.png" alt="Foto kondisi barang saat dikembalikan" class="w-full h-44 object-cover">
+                  <img src="/img/halaman/detail-pengembalian/image_1.png" alt="Foto kondisi barang saat dikembalikan" class="w-full h-44 object-cover">
                   <div class="p-gutter-sm">
                     <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Diunggah peminjam · 28 Jun 2026, 14:12 WIB</span>
                   </div>
@@ -490,5 +490,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+@endverbatim
+<form id="form-keluar" method="POST" action="/logout" hidden><?php echo csrf_field(); ?></form>
+@verbatim
+<script>
+document.addEventListener('click', function (e) {
+  var a = e.target.closest('a[href="/login"]');
+  if (a && /keluar|logout/i.test(a.textContent)) {
+    e.preventDefault();
+    document.getElementById('form-keluar').submit();
+  }
+});
+</script>
 </body></html>
 @endverbatim

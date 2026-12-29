@@ -173,7 +173,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="grid-katalog" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
         <article data-kat="ruangan" class="katalog-card bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
-            <img src="images/image_1.png" alt="Aula UNIROW" class="w-full h-44 object-cover">
+            <img src="/img/halaman/katalog-fasilitas-publik/image_1.png" alt="Aula UNIROW" class="w-full h-44 object-cover">
             <div class="p-gutter-md flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ruangan</span>
@@ -190,7 +190,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <article data-kat="ruangan" class="katalog-card bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
-            <img src="images/image_2.png" alt="Laboratorium Komputer" class="w-full h-44 object-cover">
+            <img src="/img/halaman/katalog-fasilitas-publik/image_2.png" alt="Laboratorium Komputer" class="w-full h-44 object-cover">
             <div class="p-gutter-md flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ruangan</span>
@@ -207,7 +207,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <article data-kat="ruangan" class="katalog-card bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
-            <img src="images/image_3.png" alt="Ruang Kelas A101" class="w-full h-44 object-cover">
+            <img src="/img/halaman/katalog-fasilitas-publik/image_3.png" alt="Ruang Kelas A101" class="w-full h-44 object-cover">
             <div class="p-gutter-md flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Ruangan</span>
@@ -241,7 +241,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <article data-kat="barang" class="katalog-card bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
-            <img src="images/image_4.png" alt="Sound System &amp; Mikrofon" class="w-full h-44 object-cover">
+            <img src="/img/halaman/katalog-fasilitas-publik/image_4.png" alt="Sound System &amp; Mikrofon" class="w-full h-44 object-cover">
             <div class="p-gutter-md flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Barang Inventaris</span>
@@ -258,7 +258,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
         <article data-kat="barang" class="katalog-card bg-surface border border-outline-variant rounded-md overflow-hidden shadow-sm flex flex-col justify-between">
           <div>
-            <img src="images/image_5.png" alt="Kamera DSLR &amp; Tripod" class="w-full h-44 object-cover">
+            <img src="/img/halaman/katalog-fasilitas-publik/image_5.png" alt="Kamera DSLR &amp; Tripod" class="w-full h-44 object-cover">
             <div class="p-gutter-md flex flex-col gap-1">
               <div class="flex items-center justify-between gap-gutter-xs">
                 <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Barang Inventaris</span>

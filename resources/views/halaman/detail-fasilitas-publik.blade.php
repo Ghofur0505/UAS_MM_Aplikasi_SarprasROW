@@ -159,7 +159,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
         <div class="lg:col-span-7 flex flex-col gap-gutter-md">
           <div class="rounded-md overflow-hidden border border-outline-variant bg-surface shadow-sm">
-            <img src="images/image_1.png" alt="Aula Utama UNIROW Tuban" class="w-full h-72 object-cover">
+            <img src="/img/halaman/detail-fasilitas-publik/image_1.png" alt="Aula Utama UNIROW Tuban" class="w-full h-72 object-cover">
           </div>
           <article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
             <h2 data-design-text-token="title-md" class="font-title text-title-md text-navy">Deskripsi &amp; Fasilitas Pendukung</h2>
