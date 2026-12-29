@@ -38,4 +38,16 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // BARU
+    public function peran()
+    {
+        return $this->belongsTo(Peran::class);
+    }
+
+    // BARU
+    public function isAdmin(): bool
+    {
+        return $this->peran?->nama === 'admin';
+    }
 }
