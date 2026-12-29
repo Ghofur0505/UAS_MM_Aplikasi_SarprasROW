@@ -14,7 +14,7 @@ class PeranSeeder extends Seeder
         $user = Peran::firstOrCreate(['nama' => 'user'], ['label' => 'Pengguna']);
 
         // Akun tes: kata sandi password123
-        foreach ([['Agus', 'agus@unirow.ac.id', $user], ['Admin', 'admin@unirow.ac.id', $admin]] as [$nama, $email, $peran]) {
+        foreach ([['Agus', 'agus@unirow.ac.id', $user], ['Admin', 'admin@unirow.ac.id', $admin], ['Admin 2', 'admin2@unirow.ac.id', $admin], ['Admin 3', 'admin3@unirow.ac.id', $admin]] as [$nama, $email, $peran]) {
             $akun = User::firstOrCreate(['email' => $email], ['name' => $nama, 'password' => 'password123']);
             $akun->forceFill(['peran_id' => $peran->id, 'status' => 'aktif'])->save();
         }

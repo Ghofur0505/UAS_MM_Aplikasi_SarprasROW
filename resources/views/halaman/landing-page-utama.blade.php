@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="/login" class="hidden sm:inline-flex items-center px-gutter-md py-gutter-xs rounded border border-outline bg-surface text-navy hover:bg-light-blue">
             <span data-design-text-token="label-md" class="font-label text-label-md">Masuk</span>
           </a>
-          <a href="/login" class="hidden sm:inline-flex items-center px-gutter-md py-gutter-xs rounded bg-primary text-on-primary shadow-sm hover:bg-navy">
+          <a href="/daftar" class="hidden sm:inline-flex items-center px-gutter-md py-gutter-xs rounded bg-primary text-on-primary shadow-sm hover:bg-navy">
             <span data-design-text-token="label-md" class="font-label text-label-md">Daftar</span>
           </a>
           <button type="button" onclick="document.getElementById(&#39;public-mobile-drawer&#39;).showModal()" aria-label="Buka menu navigasi" class="lg:hidden p-gutter-xs rounded text-navy hover:bg-surface-container">
@@ -363,7 +363,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <a href="/kontak-bantuan" class="px-gutter-md py-gutter-xs rounded text-on-navy hover:bg-primary/20"><span data-design-text-token="label-md" class="font-label text-label-md">Kontak</span></a>
         <div class="pt-gutter-sm border-t border-on-navy/20 flex flex-col gap-gutter-xs">
           <a href="/login" class="px-gutter-md py-gutter-xs rounded border border-light-blue text-center text-on-navy"><span data-design-text-token="label-md" class="font-label text-label-md">Masuk</span></a>
-          <a href="/login" class="px-gutter-md py-gutter-xs rounded bg-primary text-center text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Daftar</span></a>
+          <a href="/daftar" class="px-gutter-md py-gutter-xs rounded bg-primary text-center text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Daftar</span></a>
         </div>
       </nav>
     </div>

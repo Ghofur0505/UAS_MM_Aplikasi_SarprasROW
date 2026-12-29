@@ -1,9 +1,12 @@
 <?php
 
+use App\Http\Controllers\DaftarController;
 use App\Http\Controllers\GedungController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\LokasiPenyimpananController;
 use App\Http\Controllers\ProfilController;
+use App\Http\Controllers\VerifikasiController;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -31,8 +34,25 @@ Route::post('/login', function (Request $request) {
         return redirect()->intended($request->user()->isAdmin() ? '/dashboard-admin' : '/dashboard-user');
     }
 
-    return back()->withErrors(['email' => 'Email atau kata sandi salah, atau akun belum aktif.']);
+    // Status hanya diberitahukan kalau kata sandinya benar
+    $pesan = 'Email atau kata sandi salah.';
+    if (Auth::validate($data)) {
+        $akun = User::where('email', $data['email'])->first();
+        $pesan = match ($akun->status) {
+            'menunggu_verifikasi' => 'Akun masih menunggu verifikasi Admin Sarpras.',
+            'ditolak' => 'Pendaftaran ditolak: ' . $akun->alasan_penolakan,
+            default => 'Akun tidak aktif. Hubungi Admin Sarpras.',
+        };
+    }
+
+    return back()->withErrors(['email' => $pesan])->onlyInput('email');
 })->middleware('throttle:5,1');
+
+// Pendaftaran akun
+Route::middleware('guest')->group(function () {
+    Route::view('/daftar', 'halaman.daftar');
+    Route::post('/daftar', [DaftarController::class, 'store'])->middleware('throttle:5,1');
+});
 
 Route::post('/logout', function (Request $request) {
     Auth::logout();
@@ -123,5 +143,7 @@ Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::view('/riwayat-transaksi-inventaris', 'halaman.riwayat-transaksi-inventaris');
     Route::view('/transaksi-barang-keluar', 'halaman.transaksi-barang-keluar');
     Route::view('/transaksi-barang-masuk', 'halaman.transaksi-barang-masuk');
-    Route::view('/verifikasi-akun-pengguna', 'halaman.verifikasi-akun-pengguna');
+    Route::get('/verifikasi-akun-pengguna', [VerifikasiController::class, 'index']);
+    Route::patch('/verifikasi-akun-pengguna/{user}/setujui', [VerifikasiController::class, 'setujui']);
+    Route::patch('/verifikasi-akun-pengguna/{user}/tolak', [VerifikasiController::class, 'tolak']);
 });

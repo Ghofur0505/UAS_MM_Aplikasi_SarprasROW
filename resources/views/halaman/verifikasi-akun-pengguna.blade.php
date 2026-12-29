@@ -190,10 +190,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="pt-gutter-md border-t border-on-navy/20 flex items-center gap-gutter-sm mt-gutter-md">
         <div class="w-10 h-10 rounded-full bg-light-blue text-on-light-blue flex items-center justify-center shrink-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">BS</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">@endverbatim<?php echo e(strtoupper(substr(auth()->user()->name, 0, 2))); ?>@verbatim</span>
         </div>
         <div class="sidebar-label flex flex-col min-w-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">Budi Santoso</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</span>
           <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-blue">Admin Sarpras</span>
         </div>
       </div>
@@ -217,154 +217,64 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <!-- Main Content -->
       <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl pb-24">
+@endverbatim
         <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+          <h1 class="font-headline text-headline-lg text-navy">Antrean Verifikasi Pendaftaran Akun</h1>
 
-          <section class="flex flex-col gap-gutter-xs">
-            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy text-balance">Antrean Verifikasi Pendaftaran Akun</h1>
-            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
-              Periksa kecocokan identitas NIM/NIP dan dokumen pendukung (KTM/SK Organisasi) sebelum menyetujui akses peminjaman (simulasi frontend).
-            </p>
-          </section>
+          @if (session('pesan'))
+          <p role="status" class="bg-success-container text-on-success-container rounded p-gutter-sm">{{ session('pesan') }}</p>
+          @endif
+          @error('alasan_penolakan')
+          <p role="alert" class="bg-danger-container text-on-danger-container rounded p-gutter-sm">{{ $message }}</p>
+          @enderror
 
-          <!-- Tabel Desktop -->
-          <section class="hidden md:block bg-surface border border-outline-variant rounded-md shadow-sm overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-outline-variant bg-surface-container/60">
-                  <th class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">Pendaftar</span></th>
-                  <th class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">NIM / NIP</span></th>
-                  <th class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">Jenis &amp; Prodi</span></th>
-                  <th class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">Tgl Daftar</span></th>
-                  <th class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">Dokumen</span></th>
-                  <th class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">Status</span></th>
-                  <th class="px-gutter-sm py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-navy">Aksi</span></th>
+          <section class="bg-surface border border-outline-variant rounded-md shadow-sm overflow-x-auto">
+            <table class="w-full text-left text-body-md">
+              <thead class="bg-surface-container text-navy">
+                <tr>
+                  <th class="p-gutter-sm">Pendaftar</th>
+                  <th class="p-gutter-sm">NIM / NIP</th>
+                  <th class="p-gutter-sm">Jenis &amp; Prodi</th>
+                  <th class="p-gutter-sm">Tgl Daftar</th>
+                  <th class="p-gutter-sm">Aksi</th>
                 </tr>
               </thead>
-              <tbody id="ver-tbody" class="divide-y divide-outline-variant"></tbody>
+              <tbody class="divide-y divide-outline-variant">
+                @forelse ($antrean as $akun)
+                <tr>
+                  <td class="p-gutter-sm">{{ $akun->name }}<br><span class="text-label-sm">{{ $akun->email }} · {{ $akun->no_telepon }}</span></td>
+                  <td class="p-gutter-sm">{{ $akun->nomor_identitas ?? '-' }}</td>
+                  <td class="p-gutter-sm">{{ ucfirst($akun->jenis_pengguna) }} · {{ $akun->program_studi ?? '-' }}</td>
+                  <td class="p-gutter-sm">{{ $akun->created_at?->format('d/m/Y') }}</td>
+                  <td class="p-gutter-sm">
+                    <div class="flex flex-col gap-gutter-xs">
+                      <form method="POST" action="/verifikasi-akun-pengguna/{{ $akun->id }}/setujui">
+                        @csrf
+                        @method('PATCH')
+                        <button type="submit" class="px-gutter-sm py-1 rounded bg-primary text-on-primary">Setujui</button>
+                      </form>
+                      <form method="POST" action="/verifikasi-akun-pengguna/{{ $akun->id }}/tolak" class="flex gap-gutter-xs">
+                        @csrf
+                        @method('PATCH')
+                        <input type="text" name="alasan_penolakan" required maxlength="500" placeholder="Alasan ditolak" class="rounded border border-outline text-body-md">
+                        <button type="submit" class="px-gutter-sm py-1 rounded bg-danger-container text-on-danger-container">Tolak</button>
+                      </form>
+                    </div>
+                  </td>
+                </tr>
+                @empty
+                <tr><td colspan="5" class="p-gutter-md text-center">Tidak ada akun yang menunggu verifikasi.</td></tr>
+                @endforelse
+              </tbody>
             </table>
           </section>
-
-          <!-- Kartu Mobile -->
-          <section id="ver-cards" class="md:hidden flex flex-col gap-gutter-sm"></section>
-
         </div>
+@verbatim
       </main>
     </div>
   </div>
 
-  <!-- Modal Lihat Dokumen -->
-  <dialog id="modal-dokumen" class="rounded-md border border-outline-variant bg-surface p-0 w-full max-w-md shadow-lg backdrop:bg-navy/50">
-    <div class="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
-      <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
-        <span data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Pratinjau Dokumen Pendukung</span>
-        <button type="button" onclick="document.getElementById(&#39;modal-dokumen&#39;).close()" aria-label="Tutup" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
-        </button>
-      </div>
-      <div class="p-gutter-md rounded border border-outline-variant bg-surface-container/60 flex flex-col items-center gap-gutter-xs text-center">
-        <span class="material-symbols-outlined text-headline-lg text-primary" aria-hidden="true">badge</span>
-        <span id="dok-nama" data-design-text-token="title-md" class="font-title text-title-md text-navy"></span>
-        <span id="dok-file" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant"></span>
-      </div>
-      <div class="flex justify-end">
-        <button type="button" onclick="document.getElementById(&#39;modal-dokumen&#39;).close()" class="px-gutter-md py-gutter-xs rounded bg-navy text-on-navy"><span data-design-text-token="label-md" class="font-label text-label-md">Tutup</span></button>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Modal Konfirmasi Verifikasi -->
-  <dialog id="modal-konf-ver" class="rounded-md border border-outline-variant bg-surface p-0 w-full max-w-md shadow-lg backdrop:bg-navy/50">
-    <div class="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
-      <span id="kv-title" data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Konfirmasi Verifikasi</span>
-      <p id="kv-desc" data-design-text-token="body-md" class="font-body text-body-md text-on-surface"></p>
-      <div class="flex justify-end gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
-        <button type="button" onclick="document.getElementById(&#39;modal-konf-ver&#39;).close()" class="px-gutter-md py-gutter-xs rounded border border-outline text-on-surface"><span data-design-text-token="label-md" class="font-label text-label-md">Batal</span></button>
-        <button type="button" onclick="confirmVerAction()" class="px-gutter-md py-gutter-xs rounded bg-primary text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Konfirmasi</span></button>
-      </div>
-    </div>
-  </dialog>
-
-  <div id="ver-toast" hidden class="fixed bottom-4 right-4 z-30 bg-navy text-on-navy px-gutter-md py-gutter-sm rounded-md shadow-lg flex items-center gap-gutter-sm max-w-sm">
-    <span class="material-symbols-outlined text-title-md text-light-blue" aria-hidden="true">check_circle</span>
-    <span id="ver-toast-msg" data-design-text-token="label-md" class="font-label text-label-md"></span>
-  </div>
-
   <script>
-    var queue = [
-      { id: 'V1', nama: 'Siti Rahmawati', email: 'siti.rahma@unirow.ac.id', nim: '202201025', jenis: 'Mahasiswa', prodi: 'Pendidikan Matematika', tgl: '27 Des 2026', dok: 'KTM_202201025.jpg', status: 'Menunggu' },
-      { id: 'V2', nama: 'Rendi Kurniawan', email: 'rendi.k@unirow.ac.id', nim: '202301088', jenis: 'Mahasiswa', prodi: 'Teknik Informatika', tgl: '27 Des 2026', dok: 'KTM_202301088.jpg', status: 'Menunggu' },
-      { id: 'V3', nama: 'UKM Teater Kampus', email: 'teater@unirow.ac.id', nim: 'ORG-UKM-014', jenis: 'Organisasi/UKM', prodi: 'Kemahasiswaan', tgl: '26 Des 2026', dok: 'SK_Kepengurusan_2026.pdf', status: 'Menunggu' },
-      { id: 'V4', nama: 'Dra. Ratna Sari, M.Pd', email: 'ratna.sari@unirow.ac.id', nim: '197803112005012001', jenis: 'Dosen', prodi: 'FKIP UNIROW', tgl: '25 Des 2026', dok: 'SK_Dosen_Tetap.pdf', status: 'Perbaikan' }
-    ];
-    var pendingTarget = null;
-    var pendingAction = null;
-
-    function verBadge(st) {
-      if (st === 'Disetujui') return '<span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Disetujui</span>';
-      if (st === 'Ditolak') return '<span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-0.5 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm">Ditolak</span>';
-      if (st === 'Perbaikan') return '<span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-0.5 rounded-full bg-light-blue text-on-light-blue font-label text-label-sm">Minta Perbaikan</span>';
-      return '<span data-design-text-token="label-sm" class="inline-flex px-gutter-sm py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Menunggu</span>';
-    }
-
-    function openDok(id) {
-      var item = queue.find(function (x) { return x.id === id; });
-      if (!item) return;
-      document.getElementById('dok-nama').textContent = item.nama + ' (' + item.nim + ')';
-      document.getElementById('dok-file').textContent = 'Berkas lampiran: ' + item.dok;
-      document.getElementById('modal-dokumen').showModal();
-    }
-
-    function askVer(id, act) {
-      var item = queue.find(function (x) { return x.id === id; });
-      if (!item) return;
-      pendingTarget = item;
-      pendingAction = act;
-      document.getElementById('kv-title').textContent = act + ' Akun';
-      document.getElementById('kv-desc').textContent = 'Apakah Anda yakin ingin melakukan aksi "' + act + '" untuk akun ' + item.nama + ' (' + item.nim + ')?';
-      document.getElementById('modal-konf-ver').showModal();
-    }
-
-    function confirmVerAction() {
-      if (!pendingTarget) return;
-      pendingTarget.status = pendingAction === 'Setujui' ? 'Disetujui' : (pendingAction === 'Tolak' ? 'Ditolak' : 'Perbaikan');
-      document.getElementById('modal-konf-ver').close();
-      renderVer();
-      var t = document.getElementById('ver-toast');
-      document.getElementById('ver-toast-msg').textContent = 'Simulasi: Akun ' + pendingTarget.nama + ' berstatus ' + pendingTarget.status + '.';
-      t.hidden = false;
-      setTimeout(function () { t.hidden = true; }, 3200);
-    }
-
-    function renderVer() {
-      document.getElementById('ver-tbody').innerHTML = queue.map(function (v) {
-        return '<tr class="hover:bg-surface-container/40">' +
-          '<td class="px-gutter-sm py-gutter-sm"><div class="flex flex-col"><span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">' + v.nama + '</span><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + v.email + '</span></div></td>' +
-          '<td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy">' + v.nim + '</span></td>' +
-          '<td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">' + v.jenis + ' · ' + v.prodi + '</span></td>' +
-          '<td class="px-gutter-sm py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant tabular-nums">' + v.tgl + '</span></td>' +
-          '<td class="px-gutter-sm py-gutter-sm"><button type="button" onclick="openDok(\'' + v.id + '\')" class="px-gutter-xs py-1 rounded bg-light-blue text-on-light-blue"><span data-design-text-token="label-sm" class="font-label text-label-sm">Lihat Dokumen</span></button></td>' +
-          '<td class="px-gutter-sm py-gutter-sm">' + verBadge(v.status) + '</td>' +
-          '<td class="px-gutter-sm py-gutter-sm text-right"><div class="inline-flex items-center gap-1">' +
-            '<button type="button" onclick="askVer(\'' + v.id + '\',\'Setujui\')" class="px-gutter-xs py-1 rounded bg-primary text-on-primary"><span data-design-text-token="label-sm" class="font-label text-label-sm">Setujui</span></button>' +
-            '<button type="button" onclick="askVer(\'' + v.id + '\',\'Minta Perbaikan\')" class="px-gutter-xs py-1 rounded border border-outline text-navy"><span data-design-text-token="label-sm" class="font-label text-label-sm">Perbaiki</span></button>' +
-            '<button type="button" onclick="askVer(\'' + v.id + '\',\'Tolak\')" class="px-gutter-xs py-1 rounded bg-danger-container text-on-danger-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Tolak</span></button>' +
-          '</div></td>' +
-        '</tr>';
-      }).join('');
-
-      document.getElementById('ver-cards').innerHTML = queue.map(function (v) {
-        return '<article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">' +
-          '<div class="flex items-center justify-between"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy">' + v.nim + '</span>' + verBadge(v.status) + '</div>' +
-          '<span data-design-text-token="title-md" class="font-title text-title-md text-navy">' + v.nama + '</span>' +
-          '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + v.jenis + ' · ' + v.prodi + '</span>' +
-          '<div class="flex items-center gap-gutter-xs pt-gutter-xs border-t border-outline-variant">' +
-            '<button type="button" onclick="openDok(\'' + v.id + '\')" class="flex-1 px-gutter-sm py-gutter-xs rounded bg-light-blue text-on-light-blue"><span data-design-text-token="label-md" class="font-label text-label-md">Dokumen</span></button>' +
-            '<button type="button" onclick="askVer(\'' + v.id + '\',\'Setujui\')" class="flex-1 px-gutter-sm py-gutter-xs rounded bg-primary text-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">Setujui</span></button>' +
-          '</div>' +
-        '</article>';
-      }).join('');
-    }
-
     function toggleAdminSidebar() {
       var aside = document.getElementById('admin-sidebar');
       var labels = aside.querySelectorAll('.sidebar-label');
@@ -378,7 +288,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       }
     }
 
-    renderVer();
   </script>
 
 

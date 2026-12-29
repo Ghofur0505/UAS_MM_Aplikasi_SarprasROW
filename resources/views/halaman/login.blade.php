@@ -195,6 +195,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <form method="POST" action="/login" class="flex flex-col gap-gutter-md">
 @endverbatim
 @csrf
+@if (session('pesan'))
+<p role="status" class="text-success">{{ session('pesan') }}</p>
+@endif
 @error('email')<p role="alert" class="text-error">{{ $message }}</p>@enderror
 @verbatim
             <!-- COMPONENT: input-field-icon -->
@@ -241,7 +244,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
           <div class="pt-gutter-md border-t border-outline-variant flex flex-col gap-gutter-xs text-center">
             <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-balance">
-              Belum memiliki akun? <a href="/kontak-bantuan" class="text-primary font-label hover:underline">Ajukan Akun</a>
+              Belum memiliki akun? <a href="/daftar" class="text-primary font-label hover:underline">Daftar Akun</a>
             </p>
             <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">
               Akun mahasiswa, dosen, dan UKM aktif setelah verifikasi NIM/NIP oleh Admin Sarpras.
