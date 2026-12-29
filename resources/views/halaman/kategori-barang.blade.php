@@ -304,7 +304,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
   <!-- Modal Tambah / Edit Kategori -->
   <dialog id="cat-modal" class="rounded-lg border border-outline-variant bg-surface p-0 shadow-xl w-full max-w-md backdrop:bg-navy/50">
-    <form onsubmit="saveCategory(event)" class="p-gutter-lg flex flex-col gap-gutter-md">
+    <form id="cat-form" method="POST" action="/kategori-barang" class="p-gutter-lg flex flex-col gap-gutter-md">
+@endverbatim
+@csrf
+@verbatim
+<input type="hidden" name="_method" id="cat-method" value="POST"><input type="hidden" name="id" id="cat-id">
       <div class="flex items-center justify-between">
         <h2 id="cat-modal-title" data-design-text-token="title-md" class="font-title text-title-md text-navy">Tambah Kategori Barang</h2>
         <button type="button" onclick="document.getElementById(&#39;cat-modal&#39;).close()" aria-label="Tutup" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container">
@@ -318,17 +322,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       <div class="flex flex-col gap-gutter-xs">
         <label for="cat-kode" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Kode Kategori</label>
-        <input type="text" id="cat-kode" required placeholder="Contoh: KAT-11" class="w-full rounded border border-outline bg-background px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        <input type="text" id="cat-kode" name="kode" required placeholder="Contoh: KAT-11" class="w-full rounded border border-outline bg-background px-gutter-md py-gutter-xs font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
       </div>
 
       <div class="flex flex-col gap-gutter-xs">
         <label for="cat-nama" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Nama Kategori</label>
-        <input type="text" id="cat-nama" required placeholder="Nama kategori unik..." class="w-full rounded border border-outline bg-background px-gutter-md py-gutter-xs text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        <input type="text" id="cat-nama" name="nama" required placeholder="Nama kategori unik..." class="w-full rounded border border-outline bg-background px-gutter-md py-gutter-xs text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
       </div>
 
       <div class="flex flex-col gap-gutter-xs">
         <label for="cat-desc" data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Deskripsi</label>
-        <textarea id="cat-desc" rows="2" placeholder="Penjelasan singkat cakupan barang..." class="w-full rounded border border-outline bg-background px-gutter-md py-gutter-xs text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+        <textarea id="cat-desc" name="deskripsi" rows="2" placeholder="Penjelasan singkat cakupan barang..." class="w-full rounded border border-outline bg-background px-gutter-md py-gutter-xs text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
       </div>
 
       <div class="flex items-center justify-end gap-gutter-sm pt-gutter-xs">
@@ -342,6 +346,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </form>
   </dialog>
 
+  <form id="cat-aksi" method="POST" hidden>
+@endverbatim
+@csrf
+@verbatim
+<input type="hidden" name="_method"></form>
+
   <!-- Toast -->
   <div id="toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 bg-navy text-on-navy px-gutter-md py-gutter-sm rounded-md shadow-lg flex items-center gap-gutter-sm">
     <span class="material-symbols-outlined text-title-md text-light-blue" aria-hidden="true">info</span>
@@ -349,18 +359,18 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </div>
 
   <script>
-    var categories = [
-      { kode: 'KAT-01', nama: 'Peralatan Multimedia', desc: 'Proyektor, kamera DSLR, tripod, dan perangkat dokumentasi visual.', jumlah: 8, status: 'Aktif' },
-      { kode: 'KAT-02', nama: 'Peralatan Audio', desc: 'Sound system portabel, mixer, mikrofon nirkabel, dan speaker.', jumlah: 6, status: 'Aktif' },
-      { kode: 'KAT-03', nama: 'Peralatan Presentasi', desc: 'Layar proyektor tripod, pointer laser, dan papan tulis portabel.', jumlah: 4, status: 'Aktif' },
-      { kode: 'KAT-04', nama: 'Perabot dan Furniture', desc: 'Kursi lipat, meja registrasi, podium acara, dan karpet aula.', jumlah: 7, status: 'Aktif' },
-      { kode: 'KAT-05', nama: 'Peralatan Kebersihan', desc: 'Perlengkapan kebersihan pendukung kegiatan kampus.', jumlah: 0, status: 'Tidak Aktif' },
-      { kode: 'KAT-06', nama: 'Peralatan Kegiatan', desc: 'Tenda lipat 3x3m, HT komunikasi, dan perlengkapan bazar/PKKMB.', jumlah: 5, status: 'Aktif' },
-      { kode: 'KAT-07', nama: 'Peralatan Olahraga', desc: 'Net voli, bola basket, peluit, dan papan skor portabel.', jumlah: 3, status: 'Aktif' },
-      { kode: 'KAT-08', nama: 'Peralatan Laboratorium', desc: 'Mikroskop, alat ukur, dan perangkat praktikum fakultas.', jumlah: 4, status: 'Aktif' },
-      { kode: 'KAT-09', nama: 'Peralatan Elektronik', desc: 'Kabel roll heavy duty, stabilizer, dan terminal listrik.', jumlah: 3, status: 'Aktif' },
-      { kode: 'KAT-10', nama: 'Peralatan Lainnya', desc: 'Perlengkapan pendukung umum di luar kategori utama.', jumlah: 2, status: 'Aktif' }
-    ];
+    
+@endverbatim
+@php
+$data = $kategori->map(fn ($k) => ['id' => $k->id, 'kode' => $k->kode, 'nama' => $k->nama, 'desc' => $k->deskripsi ?? '',
+    'jumlah' => $k->barang_count, 'status' => $k->aktif ? 'Aktif' : 'Tidak Aktif']);
+@endphp
+    var categories = {{ Illuminate\Support\Js::from($data) }};
+    var pesan = {{ Illuminate\Support\Js::from(session('pesan')) }};
+    var galat = {{ Illuminate\Support\Js::from($errors->first()) }};
+    var lama = {{ Illuminate\Support\Js::from(old()) }};
+@verbatim
+
 
     var editingIndex = -1;
 
@@ -382,16 +392,17 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         var toggleLabel = c.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan';
 
         return '<tr class="hover:bg-surface-container/50">' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy">' + c.kode + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">' + c.nama + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + c.desc + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy">' + esc(c.kode) + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">' + esc(c.nama) + '</span></td>' +
+          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + esc(c.desc) + '</span></td>' +
           '<td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">' + c.jumlah + '</span></td>' +
           '<td class="px-gutter-md py-gutter-sm">' + badge + '</td>' +
           '<td class="px-gutter-md py-gutter-sm text-right">' +
             '<div class="inline-flex items-center gap-gutter-xs">' +
-              '<a href="/inventaris-barang" class="p-gutter-xs rounded text-primary hover:bg-light-blue" aria-label="Lihat barang di ' + c.nama + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></a>' +
-              '<button type="button" onclick="openCategoryModal(' + idx + ')" class="p-gutter-xs rounded text-navy hover:bg-surface-container" aria-label="Edit ' + c.nama + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
-              '<button type="button" onclick="toggleCategoryStatus(' + idx + ')" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container" aria-label="' + toggleLabel + ' ' + c.nama + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">' + toggleIcon + '</span></button>' +
+              '<a href="/inventaris-barang" class="p-gutter-xs rounded text-primary hover:bg-light-blue" aria-label="Lihat barang di ' + esc(c.nama) + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></a>' +
+              '<button type="button" onclick="openCategoryModal(' + idx + ')" class="p-gutter-xs rounded text-navy hover:bg-surface-container" aria-label="Edit ' + esc(c.nama) + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
+              '<button type="button" onclick="toggleCategoryStatus(' + idx + ')" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container" aria-label="' + toggleLabel + ' ' + esc(c.nama) + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">' + toggleIcon + '</span></button>' +
+              '<button type="button" onclick="deleteCategory(' + idx + ')" class="p-gutter-xs text-error" aria-label="Hapus"><span class="material-symbols-outlined">delete</span></button>' +
             '</div>' +
           '</td>' +
         '</tr>';
@@ -403,14 +414,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           ? '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Aktif</span></span>'
           : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Tidak Aktif</span></span>';
         return '<article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">' +
-          '<div class="flex items-center justify-between"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">' + c.kode + '</span>' + badge + '</div>' +
-          '<h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">' + c.nama + '</h3>' +
-          '<p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + c.desc + '</p>' +
+          '<div class="flex items-center justify-between"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">' + esc(c.kode) + '</span>' + badge + '</div>' +
+          '<h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">' + esc(c.nama) + '</h3>' +
+          '<p data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + esc(c.desc) + '</p>' +
           '<div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">' +
             '<span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">' + c.jumlah + ' jenis barang</span>' +
             '<div class="flex items-center gap-gutter-xs">' +
               '<button type="button" onclick="openCategoryModal(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded border border-outline text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Edit</span></button>' +
               '<button type="button" onclick="toggleCategoryStatus(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded bg-light-blue text-on-light-blue"><span data-design-text-token="label-sm" class="font-label text-label-sm">' + (c.status === 'Aktif' ? 'Nonaktifkan' : 'Aktifkan') + '</span></button>' +
+              '<button type="button" onclick="deleteCategory(' + idx + ')" class="text-error">Hapus</button>' +
             '</div>' +
           '</div>' +
         '</article>';
@@ -422,57 +434,49 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       if (typeof idx === 'number') {
         editingIndex = idx;
         var c = categories[idx];
+        aturForm(c.id);
         document.getElementById('cat-modal-title').textContent = 'Edit Kategori Barang';
         document.getElementById('cat-kode').value = c.kode;
         document.getElementById('cat-nama').value = c.nama;
         document.getElementById('cat-desc').value = c.desc;
       } else {
         editingIndex = -1;
+        aturForm(null);
         document.getElementById('cat-modal-title').textContent = 'Tambah Kategori Barang';
-        document.getElementById('cat-kode').value = 'KAT-' + (categories.length + 1);
+        document.getElementById('cat-kode').value = 'KAT-' + String(categories.length + 1).padStart(2, '0');
         document.getElementById('cat-nama').value = '';
         document.getElementById('cat-desc').value = '';
       }
       document.getElementById('cat-modal').showModal();
     }
 
-    function saveCategory(e) {
-      e.preventDefault();
-      var kode = document.getElementById('cat-kode').value.trim().toUpperCase();
-      var nama = document.getElementById('cat-nama').value.trim();
-      var desc = document.getElementById('cat-desc').value.trim();
+    function esc(t) {
+      var d = document.createElement('div');
+      d.textContent = t;
+      return d.innerHTML.replace(/"/g, '&quot;');
+    }
 
-      var dup = categories.some(function (c, i) {
-        return i !== editingIndex && c.nama.toLowerCase() === nama.toLowerCase();
-      });
-      if (dup) {
-        document.getElementById('cat-error-msg').textContent = 'Nama kategori "' + nama + '" sudah terdaftar. Gunakan nama yang berbeda.';
-        document.getElementById('cat-error').hidden = false;
-        return;
-      }
-
-      if (editingIndex >= 0) {
-        categories[editingIndex].kode = kode;
-        categories[editingIndex].nama = nama;
-        categories[editingIndex].desc = desc;
-        showToast('Kategori "' + nama + '" berhasil diperbarui.');
-      } else {
-        categories.push({ kode: kode, nama: nama, desc: desc || 'Kategori barang baru SaprasROW.', jumlah: 0, status: 'Aktif' });
-        showToast('Kategori "' + nama + '" berhasil ditambahkan.');
-      }
-      document.getElementById('cat-modal').close();
-      renderCategories();
+    function kirim(url, method) {
+      var f = document.getElementById('cat-aksi');
+      f.action = url;
+      f.querySelector('[name=_method]').value = method;
+      f.submit();
     }
 
     function toggleCategoryStatus(idx) {
-      var c = categories[idx];
-      if (c.status === 'Aktif' && c.jumlah > 0) {
-        showToast('Kategori "' + c.nama + '" masih digunakan ' + c.jumlah + ' jenis barang dan tidak dapat dinonaktifkan atau dihapus.');
-        return;
+      kirim('/kategori-barang/' + categories[idx].id + '/status', 'PATCH');
+    }
+
+    function deleteCategory(idx) {
+      if (confirm('Hapus kategori "' + categories[idx].nama + '"?')) {
+        kirim('/kategori-barang/' + categories[idx].id, 'DELETE');
       }
-      c.status = c.status === 'Aktif' ? 'Tidak Aktif' : 'Aktif';
-      renderCategories();
-      showToast('Status kategori "' + c.nama + '" diubah menjadi ' + c.status + '.');
+    }
+
+    function aturForm(id) {
+      document.getElementById('cat-form').action = '/kategori-barang' + (id ? '/' + id : '');
+      document.getElementById('cat-method').value = id ? 'PUT' : 'POST';
+      document.getElementById('cat-id').value = id || '';
     }
 
     function toggleAdminSidebar() {
@@ -500,6 +504,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
 
     renderCategories();
+    if (pesan) showToast(pesan);
+    if (galat) {
+      openCategoryModal();
+      aturForm(lama.id);
+      ['kode', 'nama', 'deskripsi'].forEach(function (n) {
+        document.getElementById('cat-form').elements[n].value = lama[n] || '';
+      });
+      document.getElementById('cat-error-msg').textContent = galat;
+      document.getElementById('cat-error').hidden = false;
+    }
   </script>
 
 

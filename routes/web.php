@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\ProfilController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -58,6 +60,8 @@ Route::middleware('auth')->group(function () {
     Route::view('/notifikasi', 'halaman.notifikasi');
     Route::view('/peminjaman-aktif', 'halaman.peminjaman-aktif');
     Route::view('/profil-saya', 'halaman.profil-saya');
+    Route::post('/profil-saya', [ProfilController::class, 'update']);
+    Route::post('/profil-saya/foto', [ProfilController::class, 'foto']);
     Route::view('/riwayat-pengembalian', 'halaman.riwayat-pengembalian');
     Route::view('/riwayat-permohonan', 'halaman.riwayat-permohonan');
     Route::view('/scan-qr-code', 'halaman.scan-qr-code');
@@ -87,7 +91,10 @@ Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::view('/generate-qr-code', 'halaman.generate-qr-code');
     Route::view('/inventaris-barang', 'halaman.inventaris-barang');
     Route::view('/jadwal-pemeliharaan-preventif', 'halaman.jadwal-pemeliharaan-preventif');
-    Route::view('/kategori-barang', 'halaman.kategori-barang');
+    Route::resource('kategori-barang', KategoriController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['kategori-barang' => 'kategori']);
+    Route::patch('/kategori-barang/{kategori}/status', [KategoriController::class, 'status']);
     Route::view('/konfirmasi-pengembalian', 'halaman.konfirmasi-pengembalian');
     Route::view('/konfirmasi-penyelesaian-pengembalian', 'halaman.konfirmasi-penyelesaian-pengembalian');
     Route::view('/konfirmasi-penyelesaian-perbaikan', 'halaman.konfirmasi-penyelesaian-perbaikan');

@@ -9,4 +9,10 @@ class Kategori extends Model
     protected $table = 'kategori';
 
     protected $fillable = ['kode', 'nama', 'deskripsi', 'aktif'];
+
+    // BARU
+    public function barang()
+    {
+        return $this->hasMany(Barang::class);
+    }
 }

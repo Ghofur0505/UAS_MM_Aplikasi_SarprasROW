@@ -165,20 +165,21 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">person</span>
             <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Profil Saya</span>
           </a>
-          <a href="/login" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-navy hover:bg-primary/20 transition-colors duration-state-change">
+          @endverbatim
+<form method="POST" action="/logout"><?php echo csrf_field(); ?>@verbatim<button type="submit" class="flex items-center gap-gutter-sm px-gutter-md py-gutter-sm rounded text-on-navy hover:bg-primary/20 transition-colors duration-state-change">
             <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">logout</span>
             <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Keluar</span>
-          </a>
+          </button></form>
         </nav>
       </div>
 
       <div class="pt-gutter-md border-t border-on-navy/20 flex items-center gap-gutter-sm">
         <div class="w-10 h-10 rounded-full bg-light-blue text-on-light-blue flex items-center justify-center shrink-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg">AP</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">@endverbatim<?php if (auth()->user()->foto): ?><img src="<?php echo e(asset('storage/profil/'.auth()->user()->foto)); ?>" alt="Foto profil" class="w-full h-full rounded-full object-cover"><?php else: ?><?php echo e(strtoupper(substr(auth()->user()->name, 0, 2))); ?><?php endif; ?>@verbatim</span>
         </div>
         <div class="sidebar-label flex flex-col min-w-0">
-          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">Andi Pratama</span>
-          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-blue">Mahasiswa · NIM 202201001</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-blue">@endverbatim<?php echo e(ucfirst(auth()->user()->jenis_pengguna)); ?>@verbatim · NIM @endverbatim<?php echo e(auth()->user()->nomor_identitas ?? '-'); ?>@verbatim</span>
         </div>
       </div>
     </aside>
@@ -210,7 +211,10 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       </header>
 
       <!-- Main Content -->
-      <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl pb-24 md:pb-gutter-xl">
+      <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl pb-24 md:pb-gutter-xl">@endverbatim
+<?php if (session('pesan')): ?><p role="status" class="mb-4 rounded border border-primary p-3 text-primary"><?php echo e(session('pesan')); ?></p><?php endif; ?>
+<?php if ($errors->any()): ?><p role="alert" class="mb-4 rounded border border-error p-3 text-error"><?php echo e($errors->first()); ?></p><?php endif; ?>
+@verbatim
         <div class="max-w-5xl mx-auto flex flex-col gap-gutter-lg">
 
           <!-- Banner Simulasi -->
@@ -229,7 +233,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <div class="flex flex-col sm:flex-row sm:items-center gap-gutter-md">
               <div class="relative self-start sm:self-center">
                 <div id="avatar-box" class="w-20 h-20 rounded-full bg-light-blue text-on-light-blue border-2 border-primary/20 flex items-center justify-center shrink-0">
-                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg">AP</span>
+                  <span data-design-text-token="headline-lg" class="font-headline text-headline-lg">@endverbatim<?php if (auth()->user()->foto): ?><img src="<?php echo e(asset('storage/profil/'.auth()->user()->foto)); ?>" alt="Foto profil" class="w-full h-full rounded-full object-cover"><?php else: ?><?php echo e(strtoupper(substr(auth()->user()->name, 0, 2))); ?><?php endif; ?>@verbatim</span>
                 </div>
                 <button type="button" onclick="document.getElementById(&#39;photo-dialog&#39;).showModal()" aria-label="Ubah foto profil" class="absolute -bottom-1 -right-1 w-8 h-8 rounded-full bg-primary text-on-primary border-2 border-surface flex items-center justify-center shadow-sm hover:bg-navy">
                   <span class="material-symbols-outlined text-title-md" aria-hidden="true">photo_camera</span>
@@ -237,16 +241,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               </div>
               <div class="flex flex-col gap-gutter-xs">
                 <div class="flex flex-wrap items-center gap-gutter-sm">
-                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">Andi Pratama</h1>
+                  <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</h1>
                   <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
                     <span data-design-text-token="label-sm" class="font-label text-label-sm">Akun Aktif</span>
                   </span>
                 </div>
                 <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
-                  Mahasiswa · Program Studi Teknik Informatika · Fakultas Teknik
+                  @endverbatim<?php echo e(ucfirst(auth()->user()->jenis_pengguna)); ?>@verbatim · Program Studi @endverbatim<?php echo e(auth()->user()->program_studi ?? '-'); ?>@verbatim · @endverbatim<?php echo e(auth()->user()->fakultas ?? '-'); ?>@verbatim
                 </p>
                 <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">
-                  NIM: 202201001 · ID Pengguna: USR-2026-001
+                  NIM: @endverbatim<?php echo e(auth()->user()->nomor_identitas ?? '-'); ?>@verbatim · ID Pengguna: USR-2026-001
                 </p>
               </div>
             </div>
@@ -282,15 +286,15 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <dl class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nama Lengkap</dt>
-                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Andi Pratama</dd>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">@endverbatim<?php echo e(auth()->user()->name); ?>@verbatim</dd>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">NIM / NIP</dt>
-                  <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">202201001</dd>
+                  <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">@endverbatim<?php echo e(auth()->user()->nomor_identitas ?? '-'); ?>@verbatim</dd>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Jenis Pengguna</dt>
-                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Mahasiswa</dd>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@endverbatim<?php echo e(ucfirst(auth()->user()->jenis_pengguna)); ?>@verbatim</dd>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Semester</dt>
@@ -298,11 +302,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Fakultas</dt>
-                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Fakultas Teknik</dd>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@endverbatim<?php echo e(auth()->user()->fakultas ?? '-'); ?>@verbatim</dd>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Program Studi</dt>
-                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Teknik Informatika</dd>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@endverbatim<?php echo e(auth()->user()->program_studi ?? '-'); ?>@verbatim</dd>
                 </div>
               </dl>
 
@@ -330,7 +334,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Email Kampus</dt>
                   <dd class="flex flex-wrap items-center gap-gutter-sm">
-                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">andi.pratama@unirow.ac.id</span>
+                    <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@endverbatim<?php echo e(auth()->user()->email); ?>@verbatim</span>
                     <span class="inline-flex items-center gap-gutter-xs px-gutter-xs py-gutter-xs rounded bg-success-container text-on-success-container">
                       <span class="material-symbols-outlined text-label-sm" aria-hidden="true">verified</span>
                       <span data-design-text-token="label-sm" class="font-label text-label-sm">Terverifikasi</span>
@@ -339,11 +343,11 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Nomor Telepon / WhatsApp</dt>
-                  <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">0812-3456-7890</dd>
+                  <dd data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy tabular-nums">@endverbatim<?php echo e(auth()->user()->no_telepon ?? '-'); ?>@verbatim</dd>
                 </div>
                 <div class="flex flex-col gap-gutter-xs">
                   <dt data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Alamat Domisili</dt>
-                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Jl. Manunggal No. 45, Kec. Semanding, Kab. Tuban</dd>
+                  <dd data-design-text-token="body-md" class="font-body text-body-md text-on-surface">@endverbatim<?php echo e(auth()->user()->alamat ?? '-'); ?>@verbatim</dd>
                 </div>
                 <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-outline-variant">
                   <div class="flex flex-col gap-gutter-xs">
@@ -421,7 +425,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <!-- Modal Simulasi Ubah Foto Profil -->
   <dialog id="photo-dialog" aria-labelledby="photo-dialog-title" class="bg-surface text-on-surface rounded-md border border-outline-variant shadow-lg p-gutter-lg max-w-md w-full backdrop:bg-navy/40">
     <header class="flex items-center justify-between mb-gutter-md">
-      <h2 id="photo-dialog-title" data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Ubah Foto Profil (Simulasi)</h2>
+      <h2 id="photo-dialog-title" data-design-text-token="title-lg" class="font-title text-title-lg text-navy">Ubah Foto Profil</h2>
       <button type="button" onclick="document.getElementById(&#39;photo-dialog&#39;).close()" aria-label="Tutup dialog" class="p-gutter-xs rounded text-on-surface-variant hover:text-navy">
         <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
       </button>
@@ -432,14 +436,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <div class="flex flex-col gap-gutter-md mb-gutter-lg">
       <label class="flex flex-col gap-gutter-xs">
         <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Pilih File Foto (JPG/PNG)</span>
-        <input type="file" accept="image/*" class="w-full text-body-md text-on-surface-variant border border-outline rounded p-gutter-xs bg-background">
+        <input type="file" name="foto" form="foto-form" required accept="image/png,image/jpeg" class="w-full text-body-md text-on-surface-variant border border-outline rounded p-gutter-xs bg-background">
       </label>
     </div>
     <footer class="flex items-center justify-end gap-gutter-sm">
       <button type="button" onclick="document.getElementById(&#39;photo-dialog&#39;).close()" class="px-gutter-md py-gutter-sm rounded border border-outline bg-surface text-on-surface hover:bg-surface-container">
         <span data-design-text-token="label-md" class="font-label text-label-md">Batal</span>
       </button>
-      <button type="button" onclick="applyPhotoDemo()" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-navy">
+      <button type="submit" form="foto-form" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary hover:bg-navy">
         <span data-design-text-token="label-md" class="font-label text-label-md">Simpan Foto</span>
       </button>
     </footer>
@@ -504,5 +508,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<form id="foto-form" method="POST" action="/profil-saya/foto" enctype="multipart/form-data">@endverbatim<?php echo csrf_field(); ?>@verbatim</form>
 </body></html>
 @endverbatim
