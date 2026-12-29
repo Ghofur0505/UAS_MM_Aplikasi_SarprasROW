@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\GedungController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\LokasiPenyimpananController;
 use App\Http\Controllers\ProfilController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -99,7 +101,10 @@ Route::middleware(['auth', 'can:admin'])->group(function () {
     Route::view('/konfirmasi-penyelesaian-pengembalian', 'halaman.konfirmasi-penyelesaian-pengembalian');
     Route::view('/konfirmasi-penyelesaian-perbaikan', 'halaman.konfirmasi-penyelesaian-perbaikan');
     Route::view('/laporan-operasional', 'halaman.laporan-operasional');
-    Route::view('/lokasi-penyimpanan', 'halaman.lokasi-penyimpanan');
+    Route::resource('lokasi-penyimpanan', LokasiPenyimpananController::class)
+        ->only(['index', 'store', 'update', 'destroy'])
+        ->parameters(['lokasi-penyimpanan' => 'lokasi']);
+    Route::resource('gedung', GedungController::class)->only(['store', 'update', 'destroy']);
     Route::view('/manajemen-keterlambatan-denda', 'halaman.manajemen-keterlambatan-denda');
     Route::view('/manajemen-pengembalian', 'halaman.manajemen-pengembalian');
     Route::view('/manajemen-perbaikan', 'halaman.manajemen-perbaikan');

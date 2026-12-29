@@ -213,98 +213,71 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span data-design-text-token="title-md" class="font-title text-title-md text-navy">Lokasi Penyimpanan</span>
           </div>
         </div>
-        <button type="button" onclick="openLocModal()" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary shadow-sm hover:bg-navy">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_location_alt</span>
-          <span data-design-text-token="label-md" class="font-label text-label-md">Tambah Lokasi</span>
-        </button>
+        
       </header>
 
       <!-- Main Content -->
       <main class="flex-1 min-w-0 p-gutter-md lg:p-gutter-xl">
-        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
+@endverbatim
+@php $in = 'rounded border border-outline bg-background px-2 py-1'; $btn = 'rounded bg-primary text-on-primary px-3 py-1'; @endphp
+@if(session('pesan'))<p role="status" class="mb-4 rounded border border-primary p-3 text-primary">{{ session('pesan') }}</p>@endif
+@if($errors->any())<p role="alert" class="mb-4 rounded border border-error p-3 text-error">{{ $errors->first() }}</p>@endif
 
-          <!-- Sub-navigasi Data Master & Inventaris -->
-          <nav aria-label="Submenu modul inventaris dan data master" class="flex flex-wrap items-center gap-gutter-xs border-b border-outline-variant pb-gutter-sm">
-            <a href="/inventaris-barang" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">inventory_2</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Inventaris Barang</span>
-            </a>
-            <a href="/kategori-barang" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-surface border border-outline-variant text-on-surface hover:bg-surface-container">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">category</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Kategori Barang</span>
-            </a>
-            <a href="/lokasi-penyimpanan" aria-current="page" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">location_on</span>
-              <span data-design-text-token="label-md" class="font-label text-label-md">Lokasi Penyimpanan</span>
-            </a>
-          </nav>
+<h1 class="font-title text-title-md text-navy mb-3">Gedung</h1>
+<section class="mb-8 rounded-lg border border-outline-variant bg-surface p-4">
+  <form method="POST" action="/gedung" class="flex flex-wrap gap-2 mb-4">@csrf
+    <input name="nama" required placeholder="Nama gedung baru" class="{{ $in }}">
+    <button class="{{ $btn }}">Tambah gedung</button>
+  </form>
+  @forelse($gedung as $g)
+    <div class="flex flex-wrap gap-2 py-1">
+      <form method="POST" action="/gedung/{{ $g->id }}" class="flex gap-2">@csrf @method('PUT')
+        <input name="nama" value="{{ $g->nama }}" required class="{{ $in }}"><button class="{{ $btn }}">Simpan</button>
+      </form>
+      <form method="POST" action="/gedung/{{ $g->id }}" onsubmit="return confirm('Hapus gedung ini?')">@csrf @method('DELETE')
+        <button class="text-error px-3 py-1">Hapus</button>
+      </form>
+    </div>
+  @empty
+    <p>Belum ada gedung. Tambahkan gedung dulu.</p>
+  @endforelse
+</section>
 
-          <!-- Header & Filter -->
-          <section class="flex flex-col md:flex-row md:items-center md:justify-between gap-gutter-md">
-            <div class="flex flex-col gap-gutter-xs">
-              <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-navy text-balance">Data Master Lokasi Penyimpanan</h1>
-              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
-                Daftar gudang, ruangan penyimpanan, dan penanggung jawab aset di seluruh gedung kampus UNIROW Tuban.
-              </p>
-            </div>
-            <div class="flex flex-wrap items-center gap-gutter-sm">
-              <select id="loc-gedung" onchange="renderLocations()" aria-label="Filter gedung" class="rounded border border-outline bg-surface px-gutter-sm py-gutter-xs text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
-                <option value="Semua">Semua Gedung</option>
-                <option value="Gedung Rektorat">Gedung Rektorat</option>
-                <option value="Gedung Auditorium">Gedung Auditorium</option>
-                <option value="Gedung Kuliah Bersama">Gedung Kuliah Bersama</option>
-                <option value="Gedung Laboratorium">Gedung Laboratorium</option>
-                <option value="GOR Kampus">GOR Kampus</option>
-              </select>
-              <input type="search" id="loc-search" oninput="renderLocations()" placeholder="Cari kode atau ruangan..." class="rounded border border-outline bg-surface px-gutter-md py-gutter-xs text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-1 focus:ring-primary">
-            </div>
-          </section>
+<h2 class="font-title text-title-md text-navy mb-3">Lokasi penyimpanan</h2>
+<section class="rounded-lg border border-outline-variant bg-surface p-4 overflow-x-auto">
+  <table class="w-full text-left">
+    <thead><tr><th>Kode</th><th>Nama</th><th>Gedung</th><th>Lantai</th><th>Penanggung jawab</th><th>Aktif</th><th>Aksi</th></tr></thead>
+    <tbody>
+    @foreach($lokasi->push(null) as $l)
+      @php $f = 'lok'.($l?->id ?? 'baru'); @endphp
+      <tr class="border-t border-outline-variant">
+        <td class="p-1"><input form="{{ $f }}" name="kode" value="{{ $l?->kode }}" required maxlength="20" placeholder="Kode" class="{{ $in }} w-24"></td>
+        <td class="p-1"><input form="{{ $f }}" name="nama" value="{{ $l?->nama }}" required placeholder="Nama lokasi" class="{{ $in }}"></td>
+        <td class="p-1"><select form="{{ $f }}" name="gedung_id" required class="{{ $in }}">
+          <option value="">Pilih</option>
+          @foreach($gedung as $g)<option value="{{ $g->id }}" @selected($l?->gedung_id == $g->id)>{{ $g->nama }}</option>@endforeach
+        </select></td>
+        <td class="p-1"><input form="{{ $f }}" name="lantai" value="{{ $l?->lantai }}" maxlength="10" class="{{ $in }} w-16"></td>
+        <td class="p-1"><input form="{{ $f }}" name="penanggung_jawab" value="{{ $l?->penanggung_jawab }}" class="{{ $in }}"></td>
+        <td class="p-1">@if($l)<input form="{{ $f }}" type="checkbox" name="aktif" value="1" @checked($l->aktif)>@endif</td>
+        <td class="p-1 flex gap-2">
+          <form id="{{ $f }}" method="POST" action="/lokasi-penyimpanan{{ $l ? '/'.$l->id : '' }}">@csrf @if($l) @method('PUT') @endif
+            <button class="{{ $btn }}">{{ $l ? 'Simpan' : 'Tambah' }}</button>
+          </form>
+          @if($l)
+          <form method="POST" action="/lokasi-penyimpanan/{{ $l->id }}" onsubmit="return confirm('Hapus lokasi ini?')">@csrf @method('DELETE')
+            <button class="text-error">Hapus</button>
+          </form>
+          @endif
+        </td>
+      </tr>
+    @endforeach
+    </tbody>
+  </table>
+</section>
 
-          <!-- Ringkasan Statistik Lokasi -->
-          <section class="grid grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-            <article class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Lokasi</span>
-              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-navy tabular-nums">6</span>
-            </article>
-            <article class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Lokasi Aktif</span>
-              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-success tabular-nums">5</span>
-            </article>
-            <article class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Gedung Terdaftar</span>
-              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">5</span>
-            </article>
-            <article class="h-full bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-xs">
-              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Total Jenis Tersimpan</span>
-              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-navy tabular-nums">42</span>
-            </article>
-          </section>
-
-          <!-- Tabel Lokasi (Desktop) -->
-          <section class="hidden md:block bg-surface border border-outline-variant rounded-md shadow-sm overflow-hidden">
-            <div class="overflow-x-auto">
-              <table class="w-full text-left border-collapse">
-                <thead class="bg-surface-container border-b border-outline-variant">
-                  <tr>
-                    <th class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Kode Lokasi</span></th>
-                    <th class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Ruangan Penyimpanan</span></th>
-                    <th class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Gedung &amp; Lantai</span></th>
-                    <th class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Penanggung Jawab</span></th>
-                    <th class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Jenis Barang</span></th>
-                    <th class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Status</span></th>
-                    <th class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Aksi</span></th>
-                  </tr>
-                </thead>
-                <tbody id="loc-tbody" class="divide-y divide-outline-variant"></tbody>
-              </table>
-            </div>
-          </section>
-
-          <!-- Kartu Lokasi (Mobile) -->
-          <section id="loc-cards" class="md:hidden grid grid-cols-1 gap-gutter-sm"></section>
-
-        </div>
-      </main>
+@verbatim
+</main>
     </div>
   </div>
 
@@ -381,154 +354,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     <span id="toast-msg" data-design-text-token="label-md" class="font-label text-label-md"></span>
   </div>
 
-  <script>
-    var locations = [
-      { kode: 'LOK-REK-01', ruangan: 'Gudang Utama Sarpras', gedung: 'Gedung Rektorat', lantai: 'Lantai 1', pj: 'Sutrisno, S.Kom.', jumlah: 16, status: 'Aktif' },
-      { kode: 'LOK-AUD-01', ruangan: 'Gudang Auditorium', gedung: 'Gedung Auditorium', lantai: 'Lantai 1', pj: 'Ahmad Fauzi', jumlah: 9, status: 'Aktif' },
-      { kode: 'LOK-LAB-01', ruangan: 'Lab Komputer Terpadu', gedung: 'Gedung Laboratorium', lantai: 'Lantai 2', pj: 'Rina Kusuma, M.Kom.', jumlah: 7, status: 'Aktif' },
-      { kode: 'LOK-GKB-02', ruangan: 'Gudang Kegiatan GKB', gedung: 'Gedung Kuliah Bersama', lantai: 'Lantai 1', pj: 'Budi Santoso', jumlah: 6, status: 'Aktif' },
-      { kode: 'LOK-GOR-01', ruangan: 'Gudang Olahraga GOR', gedung: 'GOR Kampus', lantai: 'Lantai 1', pj: 'Dwi Prasetyo, S.Pd.', jumlah: 4, status: 'Aktif' },
-      { kode: 'LOK-REK-02', ruangan: 'Ruang Arsip Lama', gedung: 'Gedung Rektorat', lantai: 'Lantai 2', pj: 'Drs. Hendra Wijaya', jumlah: 0, status: 'Tidak Aktif' }
-    ];
-
-    var editingLocIndex = -1;
-
-    function renderLocations() {
-      var q = (document.getElementById('loc-search').value || '').toLowerCase().trim();
-      var g = document.getElementById('loc-gedung').value;
-
-      var list = locations.filter(function (l) {
-        var matchQ = !q || l.ruangan.toLowerCase().indexOf(q) !== -1 || l.kode.toLowerCase().indexOf(q) !== -1;
-        var matchG = g === 'Semua' || l.gedung === g;
-        return matchQ && matchG;
-      });
-
-      var tbody = document.getElementById('loc-tbody');
-      var cards = document.getElementById('loc-cards');
-
-      tbody.innerHTML = list.map(function (l) {
-        var idx = locations.indexOf(l);
-        var badge = l.status === 'Aktif'
-          ? '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Aktif</span></span>'
-          : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Tidak Aktif</span></span>';
-
-        return '<tr class="hover:bg-surface-container/50">' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-navy">' + l.kode + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-lg" class="font-label text-label-lg text-navy">' + l.ruangan + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">' + l.gedung + ' · ' + l.lantai + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">' + l.pj + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm text-right"><span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">' + l.jumlah + '</span></td>' +
-          '<td class="px-gutter-md py-gutter-sm">' + badge + '</td>' +
-          '<td class="px-gutter-md py-gutter-sm text-right">' +
-            '<div class="inline-flex items-center gap-gutter-xs">' +
-              '<a href="/inventaris-barang" class="p-gutter-xs rounded text-primary hover:bg-light-blue" aria-label="Lihat barang di ' + l.ruangan + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></a>' +
-              '<button type="button" onclick="openLocModal(' + idx + ')" class="p-gutter-xs rounded text-navy hover:bg-surface-container" aria-label="Edit ' + l.ruangan + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>' +
-              '<button type="button" onclick="toggleLocStatus(' + idx + ')" class="p-gutter-xs rounded text-on-surface-variant hover:bg-surface-container" aria-label="Ubah status ' + l.ruangan + '"><span class="material-symbols-outlined text-title-md" aria-hidden="true">' + (l.status === 'Aktif' ? 'block' : 'check_circle') + '</span></button>' +
-            '</div>' +
-          '</td>' +
-        '</tr>';
-      }).join('');
-
-      cards.innerHTML = list.map(function (l) {
-        var idx = locations.indexOf(l);
-        var badge = l.status === 'Aktif'
-          ? '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-success-container text-on-success-container"><span data-design-text-token="label-sm" class="font-label text-label-sm">Aktif</span></span>'
-          : '<span class="inline-flex items-center px-gutter-sm py-0.5 rounded-full bg-surface-container text-on-surface-variant"><span data-design-text-token="label-sm" class="font-label text-label-sm">Tidak Aktif</span></span>';
-        return '<article class="bg-surface border border-outline-variant rounded-md p-gutter-md shadow-sm flex flex-col gap-gutter-xs">' +
-          '<div class="flex items-center justify-between"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">' + l.kode + '</span>' + badge + '</div>' +
-          '<h3 data-design-text-token="title-md" class="font-title text-title-md text-navy">' + l.ruangan + '</h3>' +
-          '<span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">' + l.gedung + ' · ' + l.lantai + ' · PJ: ' + l.pj + '</span>' +
-          '<div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">' +
-            '<span data-design-text-token="label-md" class="font-label text-label-md text-navy tabular-nums">' + l.jumlah + ' jenis barang</span>' +
-            '<button type="button" onclick="openLocModal(' + idx + ')" class="px-gutter-sm py-gutter-xs rounded border border-outline text-on-surface"><span data-design-text-token="label-sm" class="font-label text-label-sm">Edit</span></button>' +
-          '</div>' +
-        '</article>';
-      }).join('');
-    }
-
-    function openLocModal(idx) {
-      if (typeof idx === 'number') {
-        editingLocIndex = idx;
-        var l = locations[idx];
-        document.getElementById('loc-modal-title').textContent = 'Edit Lokasi Penyimpanan';
-        document.getElementById('loc-kode').value = l.kode;
-        document.getElementById('loc-lantai').value = l.lantai;
-        document.getElementById('loc-gedung-input').value = l.gedung;
-        document.getElementById('loc-ruangan').value = l.ruangan;
-        document.getElementById('loc-pj').value = l.pj;
-      } else {
-        editingLocIndex = -1;
-        document.getElementById('loc-modal-title').textContent = 'Tambah Lokasi Penyimpanan';
-        document.getElementById('loc-kode').value = 'LOK-GKB-0' + (locations.length + 1);
-        document.getElementById('loc-lantai').value = 'Lantai 1';
-        document.getElementById('loc-gedung-input').value = '';
-        document.getElementById('loc-ruangan').value = '';
-        document.getElementById('loc-pj').value = '';
-      }
-      document.getElementById('loc-modal').showModal();
-    }
-
-    function saveLocation(e) {
-      e.preventDefault();
-      var kode = document.getElementById('loc-kode').value.trim().toUpperCase();
-      var lantai = document.getElementById('loc-lantai').value.trim();
-      var gedung = document.getElementById('loc-gedung-input').value.trim();
-      var ruangan = document.getElementById('loc-ruangan').value.trim();
-      var pj = document.getElementById('loc-pj').value.trim();
-
-      if (editingLocIndex >= 0) {
-        locations[editingLocIndex].kode = kode;
-        locations[editingLocIndex].lantai = lantai;
-        locations[editingLocIndex].gedung = gedung;
-        locations[editingLocIndex].ruangan = ruangan;
-        locations[editingLocIndex].pj = pj;
-        showToast('Lokasi "' + ruangan + '" berhasil diperbarui.');
-      } else {
-        locations.push({ kode: kode, ruangan: ruangan, gedung: gedung, lantai: lantai, pj: pj, jumlah: 0, status: 'Aktif' });
-        showToast('Lokasi "' + ruangan + '" berhasil ditambahkan.');
-      }
-      document.getElementById('loc-modal').close();
-      renderLocations();
-    }
-
-    function toggleLocStatus(idx) {
-      var l = locations[idx];
-      if (l.status === 'Aktif' && l.jumlah > 0) {
-        showToast('Lokasi "' + l.ruangan + '" masih menyimpan ' + l.jumlah + ' jenis barang dan tidak dapat dinonaktifkan.');
-        return;
-      }
-      l.status = l.status === 'Aktif' ? 'Tidak Aktif' : 'Aktif';
-      renderLocations();
-      showToast('Status lokasi "' + l.ruangan + '" diubah menjadi ' + l.status + '.');
-    }
-
-    function toggleAdminSidebar() {
-      var aside = document.getElementById('admin-sidebar');
-      var labels = aside.querySelectorAll('.sidebar-label');
-      var collapsed = aside.classList.contains('md:w-20');
-      if (collapsed) {
-        aside.classList.remove('md:w-20');
-        aside.classList.add('md:w-64');
-        labels.forEach(function (el) { el.classList.remove('hidden'); });
-      } else {
-        aside.classList.remove('md:w-64');
-        aside.classList.add('md:w-20');
-        labels.forEach(function (el) { el.classList.add('hidden'); });
-      }
-    }
-
-    var toastTimer = null;
-    function showToast(msg) {
-      var toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.hidden = false;
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.hidden = true; }, 3500);
-    }
-
-    renderLocations();
-  </script>
+  
 
 
+<script>
+function toggleAdminSidebar() {
+  var a = document.getElementById('admin-sidebar');
+  a.classList.toggle('md:w-64');
+  var kecil = a.classList.toggle('md:w-20');
+  a.querySelectorAll('.sidebar-label').forEach(function (el) { el.classList.toggle('hidden', kecil); });
+}
+</script>
 </body></html>
 @endverbatim
